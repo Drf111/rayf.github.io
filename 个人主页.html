@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的博客</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+            background-image: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* 装饰性背景元素 */
+        .container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(45deg, #4dabf7, #339af0);
+            border-radius: 0 0 0 100%;
+            opacity: 0.1;
+        }
+        
+        .container::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, #ff6b6b, #ff8787);
+            border-radius: 0 100% 0 0;
+            opacity: 0.1;
+        }
+        
+        .main-title {
+            text-align: center;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            position: relative;
+            letter-spacing: 1px;
+        }
+        
+        .main-title::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 4px;
+            background: linear-gradient(to right, #4dabf7, #339af0);
+            border-radius: 2px;
+        }
+        
+        .welcome-section {
+            margin-top: 40px;
+            padding: 30px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #339af0;
+        }
+        
+        h1 {
+            color: #1c7ed6;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        h1::before {
+            content: "📝";
+            margin-right: 12px;
+            font-size: 1.8rem;
+        }
+        
+        .welcome-text {
+            font-size: 1.2rem;
+            color: #495057;
+            line-height: 1.8;
+        }
+        
+        .welcome-text p {
+            margin-bottom: 15px;
+        }
+        
+        .featured-posts {
+            margin-top: 50px;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            color: #343a40;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e9ecef;
+        }
+        
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .post-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 3px solid #4dabf7;
+        }
+        
+        .post-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .post-title {
+            font-size: 1.3rem;
+            color: #1c7ed6;
+            margin-bottom: 10px;
+        }
+        
+        .post-date {
+            color: #868e96;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+        
+        .post-excerpt {
+            color: #495057;
+            font-size: 1rem;
+        }
+        
+        footer {
+            margin-top: 50px;
+            text-align: center;
+            color: #868e96;
+            font-size: 0.95rem;
+            padding-top: 20px;
+            border-top: 1px solid #e9ecef;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px;
+            }
+            
+            .main-title {
+                font-size: 2.5rem;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .welcome-section {
+                padding: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .main-title {
+                font-size: 2rem;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            .posts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="main-title">我的博客</h1>
+        
+        <div class="welcome-section">
+            <h1>欢迎来到我的世界</h1>
+            <div class="welcome-text">
+                <p>这里是分享思考、记录成长的地方。在这片数字空间里，我会记录生活中的点滴感悟、技术学习的心得体会，以及对这个世界的观察与思考。</p>
+                <p>我相信文字有力量，记录有意义。每一篇文章都是我与自己、与世界的对话。无论你是偶然路过，还是专程来访，都欢迎你在这里停留片刻。</p>
+                <p>希望我的分享能给你带来一些启发，或者至少，让你感到不那么孤单。因为在这个世界上，我们都在以自己的方式探索、成长和前行。</p>
+            </div>
+        </div>
+        
+        <div class="featured-posts">
+            <h2 class="section-title">精选文章</h2>
+            <div class="posts-grid">
+                <div class="post-card">
+                    <h3 class="post-title">如何开始写作之旅</h3>
+                    <div class="post-date">2026年3月10日</div>
+                    <p class="post-excerpt">写作不是作家的专利，而是每个人都可以掌握的表达工具。这篇文章分享了我如何从零开始培养写作习惯...</p>
+                </div>
+                
+                <div class="post-card">
+                    <h3 class="post-title">前端开发的学习路径</h3>
+                    <div class="post-date">2026年2月28日</div>
+                    <p class="post-excerpt">在技术日新月异的今天，如何系统学习前端开发？本文整理了从HTML基础到现代框架的学习路线图...</p>
+                </div>
+                
+                <div class="post-card">
+                    <h3 class="post-title">春日随笔：重新发现生活</h3>
+                    <div class="post-date">2026年2月15日</div>
+                    <p class="post-excerpt">丙午马年的春天来得格外早，窗外的树枝已抽出新芽。在这样的季节里，我重新思考了生活的意义与节奏...</p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2026 我的博客 | 记录思考，分享生活</p>
+            <p>联系我: hello@myblog.com</p>
+        </footer>
+    </div>
+</body>
+</html>
